@@ -266,6 +266,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Math
 |  |
 | ------- |
+| [0002-add-two-numbers](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0002-add-two-numbers) |
 | [0029-divide-two-integers](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0029-divide-two-integers) |
 | [0050-powx-n](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0050-powx-n) |
 | [0062-unique-paths](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0062-unique-paths) |
@@ -1057,6 +1058,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Linked List
 |  |
 | ------- |
+| [0002-add-two-numbers](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0002-add-two-numbers) |
 | [0082-remove-duplicates-from-sorted-list-ii](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0082-remove-duplicates-from-sorted-list-ii) |
 | [0083-remove-duplicates-from-sorted-list](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0083-remove-duplicates-from-sorted-list) |
 | [0114-flatten-binary-tree-to-linked-list](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0114-flatten-binary-tree-to-linked-list) |
@@ -1159,6 +1161,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Recursion
 |  |
 | ------- |
+| [0002-add-two-numbers](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0002-add-two-numbers) |
 | [0044-wildcard-matching](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0044-wildcard-matching) |
 | [0050-powx-n](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0050-powx-n) |
 | [0231-power-of-two](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0231-power-of-two) |
