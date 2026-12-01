@@ -12,9 +12,9 @@ public:
               n /= 5;
            }
            else{
-            break;
+            return false;
            }
         }
-        return n==1;
+        return n == 1 ? true : false;
     }
 };
