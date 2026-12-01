@@ -2,9 +2,7 @@ class Solution {
 public:
     typedef long long ll;
     ll ab, bc, ac, abc;
-
-
-
+    
     ll countUglyNumbers(ll n , ll a, ll b , ll c){
         ll count = n/a + n/b + n/c - n/ab - n/bc - n/ac + n/abc;
         return count;
