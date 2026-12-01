@@ -1,23 +1,35 @@
 class Solution {
 public:
-    long long gcd(long long x, long long y) {
-        return y == 0 ? x : gcd(y, x % y);
-    }
-    long long lcm(long long x, long long y) {
-        return x / gcd(x, y) * y;
+    typedef long long ll;
+    ll ab, bc, ac, abc;
+
+
+
+    ll countUglyNumbers(ll n , ll a, ll b , ll c){
+        ll count = n/a + n/b + n/c - n/ab - n/bc - n/ac + n/abc;
+        return count;
     }
     int nthUglyNumber(int n, int a, int b, int c) {
-        long long A = a, B = b, C = c;
-        long long ab = lcm(A, B), ac = lcm(A, C), bc = lcm(B, C), abc = lcm(ab, C);
-        long long lo = 1, hi = 2000000000;
-        while (lo < hi) {
-            long long mid = lo + (hi - lo) / 2;
-            long long cnt = mid / A + mid / B + mid / C
-                          - mid / ab - mid / ac - mid / bc
-                          + mid / abc;
-            if (cnt >= n) hi = mid;
-            else lo = mid + 1;
+        ab = lcm(1LL * a, 1LL * b);
+        bc = lcm(1LL * b, 1LL * c);
+        ac = lcm(1LL * a, 1LL * c);
+        abc = lcm(1LL * ab, 1LL * c);
+
+        ll l = 1;
+        ll r = 2e9;
+
+        ll result = 2e9;
+
+        while(l <= r){
+            ll mid = l + (r-l)/2;
+
+            if(countUglyNumbers(mid,a,b,c) >= n){
+                result = mid;
+                r = mid - 1;
+            }else{
+                l = mid + 1;
+            }
         }
-        return (int)lo;
+        return result;
     }
 };
