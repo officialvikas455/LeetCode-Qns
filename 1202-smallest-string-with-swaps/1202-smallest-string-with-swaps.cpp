@@ -1,46 +1,71 @@
+
 class Solution {
 public:
-    void solve(int i, vector<int> adj[], vector<int> &vis, vector<int> &idx, vector<char> &val, string &s) {
-        vis[i] = 1;
-        idx.push_back(i);
-        val.push_back(s[i]);
-        
-        for (auto it : adj[i]) {
+    vector<int> parent;
+    vector<int> rank;
 
-            if (vis[it] == -1) {
-                solve(it, adj, vis, idx, val, s);
-            }
+    int find(int x) {
+        if (x == parent[x])
+            return x;
+
+        return parent[x] = find(parent[x]);
+    }
+
+    void Union(int x, int y) {
+        int x_parent = find(x);
+        int y_parent = find(y);
+
+        if (x_parent == y_parent)
+            return;
+
+        if (rank[x_parent] > rank[y_parent]) {
+            parent[y_parent] = x_parent;
+        }
+        else if (rank[x_parent] < rank[y_parent]) {
+            parent[x_parent] = y_parent;
+        }
+        else {
+            parent[x_parent] = y_parent;
+            rank[y_parent]++;
         }
     }
 
     string smallestStringWithSwaps(string s, vector<vector<int>>& pairs) {
         int n = s.size();
-        vector<int> adj[n];
-        
-        for (auto &it : pairs) {
-            adj[it[0]].push_back(it[1]);
-            adj[it[1]].push_back(it[0]);
-        }
-        
-        vector<int> vis(n, -1);
-        
-        for (int i = 0; i < n; i++) {
-    
-            if (vis[i] == -1) {
-                vector<int> idx;
-                vector<char> val;
-                
-                solve(i, adj, vis, idx, val, s);
-                
-                sort(idx.begin(), idx.end());
-                sort(val.begin(), val.end());
-                
-                for (int t = 0; t < idx.size(); t++) {
 
-                    s[idx[t]] = val[t]; 
-                }
+        parent.resize(n);
+        rank.resize(n, 0);
+
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+        }
+
+        for (auto &p : pairs) {
+            Union(p[0], p[1]);
+        }
+
+        unordered_map<int, vector<int>> mp;
+
+        for (int i = 0; i < n; i++) {
+            int papaJi = find(i);
+            mp[papaJi].push_back(i);
+        }
+
+        for (auto &[papaJi, indices] : mp) {
+            string str;
+
+            for (int &idx : indices) {
+                str += s[idx];
+            }
+
+            sort(begin(str), end(str));
+
+            for (int k = 0; k < indices.size(); k++) {
+                int idx = indices[k];
+                s[idx] = str[k];
             }
         }
+
         return s;
     }
 };
