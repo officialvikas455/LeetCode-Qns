@@ -1,49 +1,86 @@
 class Solution {
+private:
+    vector<int> topoSort(unordered_map<int, vector<int>>& graph, vector<int>& indegree) {
+        vector<int> result;
+        queue<int> q;
+        
+        for (int i = 0; i < indegree.size(); i++) {
+            if (indegree[i] == 0) {
+                q.push(i);
+            }
+        }
+        
+        while (!q.empty()) {
+            int curr = q.front();
+            q.pop();
+            result.push_back(curr);
+            
+            for (int next : graph[curr]) {
+                indegree[next]--;
+                if (indegree[next] == 0) {
+                    q.push(next);
+                }
+            }
+        }
+        
+        // If a cycle exists, return an empty vector
+        return result.size() == indegree.size() ? result : vector<int>();
+    }
+
 public:
     vector<int> sortItems(int n, int m, vector<int>& group, vector<vector<int>>& beforeItems) {
-        int newGroup = m;
+        // 1. Assign unique groups to loners (-1)
         for (int i = 0; i < n; i++) {
-            if (group[i] == -1) group[i] = newGroup++;
+            if (group[i] == -1) {
+                group[i] = m++;
+            }
         }
-        vector<vector<int>> groupGraph(newGroup), itemGraph(n);
-        vector<int> groupInd(newGroup), itemInd(n);
-        vector<vector<int>> groupItems(newGroup);
+        
+        // 2. Initialize item graph and group graph
+        unordered_map<int, vector<int>> itemGraph;
+        vector<int> itemIndegree(n, 0);
+        
+        unordered_map<int, vector<int>> groupGraph;
+        vector<int> groupIndegree(m, 0);
+        
+        // 3. Populate graphs and indegrees
         for (int i = 0; i < n; i++) {
-            groupItems[group[i]].push_back(i);
-            for (int pre : beforeItems[i]) {
-                if (group[pre] == group[i]) {
-                    itemGraph[pre].push_back(i);
-                    itemInd[i]++;
-                } else {
-                    groupGraph[group[pre]].push_back(group[i]);
-                    groupInd[group[i]]++;
+            for (int prev : beforeItems[i]) {
+                itemGraph[prev].push_back(i);
+                itemIndegree[i]++;
+                
+                if (group[i] != group[prev]) {
+                    int prevItemGroup = group[prev];
+                    int currItemGroup = group[i];
+                    groupGraph[prevItemGroup].push_back(currItemGroup);
+                    groupIndegree[currItemGroup]++;
                 }
             }
         }
-        auto topo = [](vector<vector<int>>& g, vector<int>& ind, vector<int>& nodes) {
-            queue<int> q;
-            for (int u : nodes) if (ind[u] == 0) q.push(u);
-            vector<int> order;
-            while (!q.empty()) {
-                int u = q.front(); q.pop();
-                order.push_back(u);
-                for (int v : g[u]) {
-                    if (--ind[v] == 0) q.push(v);
-                }
-            }
-            return order.size() == nodes.size() ? order : vector<int>{};
-        };
-        vector<int> allGroups(newGroup);
-        iota(allGroups.begin(), allGroups.end(), 0);
-        vector<int> groupOrder = topo(groupGraph, groupInd, allGroups);
-        if (groupOrder.empty()) return {};
+        
+        // 4. Run topological sort on both items and groups
+        vector<int> itemOrder = topoSort(itemGraph, itemIndegree);
+        vector<int> groupOrder = topoSort(groupGraph, groupIndegree);
+        
+        if (itemOrder.empty() || groupOrder.empty()) {
+            return {};
+        }
+        
+        // 5. Bucket sorted items into their respective groups
+        unordered_map<int, vector<int>> groupToItems;
+        for (int item : itemOrder) {
+            int itemGroup = group[item];
+            groupToItems[itemGroup].push_back(item);
+        }
+        
+        // 6. Combine items following the sorted group order
         vector<int> ans;
-        for (int g : groupOrder) {
-            vector<int> items = groupItems[g];
-            vector<int> itemOrder = topo(itemGraph, itemInd, items);
-            if (itemOrder.size() != items.size()) return {};
-            for (int x : itemOrder) ans.push_back(x);
+        for (int grp : groupOrder) {
+            for (int item : groupToItems[grp]) {
+                ans.push_back(item);
+            }
         }
+        
         return ans;
     }
 };
