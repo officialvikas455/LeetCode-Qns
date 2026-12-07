@@ -12,11 +12,9 @@ public:
                 int to = flight[1];
                 int price = flight[2];
 
-                if(previousDist[from] != INT_MAX){
-                    int newCost = previousDist[from] + price;
-                    if(newCost < dist[to]){
-                        dist[to] = newCost;
-                    }
+                if(previousDist[from] != INT_MAX && previousDist[from] + price < dist[to]){
+                    // int newCost = previousDist[from] + price;
+                      dist[to] = previousDist[from] + price;
                    
                 }
             }
