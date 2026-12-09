@@ -1,22 +1,29 @@
 class Solution {
 public:
     bool matchReplacement(string s, string sub, vector<vector<char>>& mappings) {
-        bool can[128][128] = {};
-        for (auto& m : mappings) {
-            can[m[0]][m[1]] = true;
+        int m = s.length();
+        int n = sub.length();
+    
+        bool mp[256][256] = {false};
+        for (auto &mapping : mappings) {
+            char from = mapping[0];
+            char to = mapping[1];
+            mp[from][to] = true;
         }
-        int n = s.size(), m = sub.size();
-        for (int i = 0; i <= n - m; ++i) {
-            bool ok = true;
-            for (int j = 0; j < m; ++j) {
-                char a = sub[j], b = s[i + j];
-                if (a != b && !can[a][b]) {
-                    ok = false;
+        
+        for (int i = 0; i <= m - n; i++) {
+            bool found = true;
+            for (int j = 0; j < n; j++) {
+                char c1 = sub[j];
+                char c2 = s[i + j];
+                if (c1 != c2 && !mp[c1][c2]) {
+                    found = false;
                     break;
                 }
             }
-            if (ok) return true;
+            if (found) return true;
         }
+        
         return false;
     }
 };
