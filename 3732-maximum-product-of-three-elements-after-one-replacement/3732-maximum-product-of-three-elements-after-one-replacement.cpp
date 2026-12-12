@@ -2,8 +2,7 @@ class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
         int n = nums.size();
-        int max1 = INT_MIN;
-        int max2 = INT_MIN;
+        int max1 = -1, max2 = -1;
 
         for(int i=0; i<n; i++){
             if(abs(nums[i]) > max1){
