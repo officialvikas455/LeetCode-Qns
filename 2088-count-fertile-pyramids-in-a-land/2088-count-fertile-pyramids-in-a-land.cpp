@@ -1,33 +1,26 @@
 class Solution {
 public:
-    int countPyramids(vector<vector<int>>& grid) {
-        int m = grid.size();
-        return count(grid, m - 1, -1) + count(grid, 0, 1);
-    }
+    int countInvertedPyramid(vector<vector<int>> grid) {
+        int rows = grid.size();
+        int cols = grid[0].size();
+        int ans = 0;
 
-private:
-    int count(const vector<vector<int>>& grid, int start, int step) {
-        int m = grid.size(), n = grid[0].size();
-        vector<int> dp(n, 0);
-        int total = 0;
-
-        for (int i = start; i >= 0 && i < m; i += step) {
-            int prev = 0;
-            for (int j = 0; j < n; j++) {
-                int cur = dp[j];
-                if (grid[i][j] == 0) {
-                    dp[j] = 0;
-                } else {
-                    if (j > 0 && j < n - 1) {
-                        dp[j] = min({prev, cur, dp[j + 1]}) + 1;
-                    } else {
-                        dp[j] = 1;
-                    }
-                    total += dp[j] - 1;
+        for (int i = 1; i < rows; i++) {
+            for (int j = 1; j < cols - 1; j++) {
+                // Cell (i, j) can be the apex of an inverted pyramid if it and the 3 cells above it are fertile
+                if (grid[i][j] && grid[i - 1][j]) {
+                    grid[i][j] = 1 + min(grid[i - 1][j - 1], grid[i - 1][j + 1]);
+                    ans += grid[i][j] - 1;
                 }
-                prev = cur;
             }
         }
+        return ans;
+    }
+
+    int countPyramids(vector<vector<int>>& grid) {
+        int total = countInvertedPyramid(grid);
+        reverse(begin(grid), end(grid));
+        total += countInvertedPyramid(grid);
         return total;
     }
 };
