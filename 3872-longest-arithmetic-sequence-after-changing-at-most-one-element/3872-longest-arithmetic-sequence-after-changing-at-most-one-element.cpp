@@ -3,7 +3,7 @@ public:
     int longestArithmetic(vector<int>& nums) {
         int n = nums.size();
 
-        int result = min(n,2);
+        int result = 3;
         int len = 2;
         // explore + 1 cases in existing arithmatic Progression
         for(int i = 2; i < n; i++){
