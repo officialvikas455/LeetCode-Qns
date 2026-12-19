@@ -5,7 +5,7 @@ public:
 
         string temp = "";
         for(int i=0; i<words.size(); i++){
-            temp += words[i];
+            temp.append(words[i]);
             if(temp == s) return true;
             if(temp > s) return false;     
         }
