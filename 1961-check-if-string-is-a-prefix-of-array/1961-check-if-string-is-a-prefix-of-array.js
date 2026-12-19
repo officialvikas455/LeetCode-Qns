@@ -1,0 +1,2 @@
+var isPrefixString = (s, words) =>
+    words.some((_, i) => words.slice(0, i + 1).join("") === s);
