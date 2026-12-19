@@ -1,21 +1,21 @@
 class Solution {
 public:
     int minLength(string s) {
-        string temp = "";
+        stack<char> st;
 
-        for (char x : s) {
-            temp.push_back(x);
+        for (char ch : s) {
 
-            if (temp.size() >= 2) {
-                string last = temp.substr(temp.size() - 2);
+            if (!st.empty() &&
+                ((st.top() == 'A' && ch == 'B') ||
+                 (st.top() == 'C' && ch == 'D'))) {
 
-                if (last == "AB" || last == "CD") {
-                    temp.pop_back();
-                    temp.pop_back();
-                }
+                st.pop();
+            }
+            else {
+                st.push(ch);
             }
         }
 
-        return temp.size();
+        return st.size();
     }
 };
