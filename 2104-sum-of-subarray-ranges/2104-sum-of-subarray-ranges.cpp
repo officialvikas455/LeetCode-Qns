@@ -7,7 +7,7 @@ public:
         for(int i=0; i<n; i++){
             int smallest = nums[i], largest = nums[i];
             for(int j=i+1; j<n; j++){
-              largest = max(largest,nums[j]);
+               largest = max(largest,nums[j]);
                smallest = min(smallest,nums[j]);
                sum += largest - smallest;
             }
