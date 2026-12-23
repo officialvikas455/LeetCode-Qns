@@ -12,13 +12,11 @@
 class Solution {
 public:
     TreeNode* pruneTree(TreeNode* root) {
-        if(!root) return root;
+        if(root == NULL) return NULL;
         root->left = pruneTree(root->left);
         root->right = pruneTree(root->right);
 
-        if(!root->left && !root->right){
-            return root->val ? root : NULL;
-        }
+       if(root->val == 0 && root->left == nullptr && root->right == nullptr) return nullptr;
         return root;
     }
 };
