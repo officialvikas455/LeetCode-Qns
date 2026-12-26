@@ -1,25 +1,20 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& numbers, int target) {
-        int n = numbers.size();
-        int start = 0;
-        int end = n-1;
-        vector<int> ans;
+        int st = 0;
+        int end = numbers.size() - 1;
 
-     while(start < end){
-            if(numbers[start] + numbers[end]== target){
-                ans = {start + 1, end + 1};
-                return ans;
-            }
-            else if(numbers[start] + numbers[end] > target){
+        while (st < end) {
+            int sum = numbers[st] + numbers[end];
+
+            if (sum == target)
+                return {st + 1, end + 1};
+            else if (sum < target)
+                st++;
+            else
                 end--;
-
-            }
-            else {
-                start++;
-            }
         }
-        return ans;
-        
+
+        return {-1, -1};
     }
 };
