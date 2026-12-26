@@ -11,6 +11,8 @@ public:
          for(int i=0; i<n; i++){
             int j = i+1;
             int k = n-1;
+            if (i > 0 && nums[i] == nums[i - 1]) continue;
+
            
             while(j < k){
                 int sum = nums[i] + nums[j] + nums[k];
