@@ -1067,6 +1067,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0787-cheapest-flights-within-k-stops](https://github.com/officialvikas455/LeetCode-Qns/tree/master/0787-cheapest-flights-within-k-stops) |
 | [1203-sort-items-by-groups-respecting-dependencies](https://github.com/officialvikas455/LeetCode-Qns/tree/master/1203-sort-items-by-groups-respecting-dependencies) |
 | [1584-min-cost-to-connect-all-points](https://github.com/officialvikas455/LeetCode-Qns/tree/master/1584-min-cost-to-connect-all-points) |
+| [1791-find-center-of-star-graph](https://github.com/officialvikas455/LeetCode-Qns/tree/master/1791-find-center-of-star-graph) |
 | [2076-process-restricted-friend-requests](https://github.com/officialvikas455/LeetCode-Qns/tree/master/2076-process-restricted-friend-requests) |
 | [2097-valid-arrangement-of-pairs](https://github.com/officialvikas455/LeetCode-Qns/tree/master/2097-valid-arrangement-of-pairs) |
 | [2492-minimum-score-of-a-path-between-two-cities](https://github.com/officialvikas455/LeetCode-Qns/tree/master/2492-minimum-score-of-a-path-between-two-cities) |
