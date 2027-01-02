@@ -1,14 +1,19 @@
-class Solution {
-public:
+class Solution{
+    public:
     int secondHighest(string s) {
-        set<int> st;
-
-        for(int x : s){
-            if(isdigit(x)) st.insert(x-'0');
+    int first = -1, second = -1;
+    
+    for (char c : s) {
+        if (isdigit(c)) {
+            int d = c - '0';
+            if (d > first) {
+                second = first;
+                first = d;
+            } else if (d < first && d > second) {
+                second = d;
+            }
         }
-        if(st.size() < 2) return -1; // atleast two unique int
-            auto secondLargest = st.rbegin(); //largest element
-             secondLargest++;  // second largest  
-        return *secondLargest;
+    }
+    return second;
     }
 };
